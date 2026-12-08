@@ -1,0 +1,40 @@
+:root {
+  /* palette */
+  --paper: #f3f5f4;
+  --card: #ffffff;
+  --ink: #1d2925;
+  --muted: #59665f;
+  --rule: #d3dbd7;
+  --standard: #2f6b5e;
+  --standard-soft: #dcebe6;
+  --judge: #b7801b;
+  --average: #5f6f80;
+  --harm: #a3355b;
+  --harm-soft: #f4dde6;
+  --good: #2f6b5e;
+  --neutral: #a9b4ae;
+  /* type */
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-text: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: 2.4rem;
+  --step-4: 3.4rem;
+  /* space */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 40px;
+  --s7: 64px;
+  --radius: 10px;
+  --radius-sm: 4px;
+  --measure: 68ch;
+  --page: 1080px;
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dur-quick: 180ms;
+}

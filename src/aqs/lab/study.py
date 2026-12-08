@@ -150,3 +150,16 @@ def reproduce(seed: int) -> list[str]:
             if abs(float(a[k]) - float(b[k])) > 1e-6:
                 bad.append(f"{a['design']}.{k}: {a[k]} vs {b[k]}")
     return bad
+
+
+def _attr_base(seed: int) -> dict[str, Any]:
+    lab = Lab(seed)
+    return {"seed": seed, **lab.attribution(lab.base)}
+
+
+def attribution_base(seeds: list[int]) -> list[dict[str, Any]]:
+    """Exploratory, added after the held-out run: stage attribution on the starting pipeline. Not a claim."""
+    with ProcessPoolExecutor(lab_cfg()["workers"]) as ex:
+        out = _tidy(list(ex.map(_attr_base, seeds)))
+    (RESULTS / "attribution_base.json").write_text(json.dumps(out, indent=1) + "\n")
+    return out

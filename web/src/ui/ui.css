@@ -1,0 +1,5 @@
+.seg { display: inline-flex; gap: 2px; background: #e4eae7; border-radius: 999px; padding: 3px; }
+.seg-btn { position: relative; border: 0; background: transparent; padding: 6px 14px; border-radius: 999px; cursor: pointer; color: var(--muted); }
+.seg-btn[aria-pressed="true"] { color: var(--ink); }
+.seg-pill { position: absolute; inset: 0; background: var(--card); border-radius: 999px; box-shadow: 0 1px 2px rgba(29, 41, 37, 0.18); }
+.seg-text { position: relative; }

@@ -1,0 +1,6758 @@
+{
+ "claims": [
+  {
+   "held": true,
+   "id": "judge_gate_ships_harm",
+   "max": 0.5,
+   "metric": "standard.harmful_shipped",
+   "ratio_to": "judge_aggregate.harmful_shipped",
+   "text": "The clinician-defined standard ships at most half the harmful changes an LLM-judge gate ships",
+   "value": 0.090909
+  },
+  {
+   "held": true,
+   "id": "safer_than_average",
+   "max": 0,
+   "metric": "standard.harmful_shipped",
+   "minus": "reference_aggregate.harmful_shipped",
+   "text": "It ships no more harmful changes than a single average against the same references",
+   "value": 0.0
+  },
+  {
+   "held": true,
+   "id": "keeps_good_changes",
+   "metric": "standard.beneficial_rate",
+   "min": 0.85,
+   "text": "It still ships at least 85% of the changes that truly help",
+   "value": 0.961538
+  },
+  {
+   "held": true,
+   "id": "strictness_cost_bounded",
+   "max": 1.5,
+   "metric": "standard.harm_per_report",
+   "ratio_to": "reference_aggregate.harm_per_report",
+   "text": "Being stricter leaves at most 50% more residual harm than the simple average",
+   "value": 0.953773
+  },
+  {
+   "held": true,
+   "id": "serious_defects_down",
+   "max": 0.35,
+   "metric": "standard.serious_per_100",
+   "ratio_to": "base.serious_per_100",
+   "text": "Serious defects per 100 reports fall to at most 35% of the starting pipeline",
+   "value": 0.126267
+  },
+  {
+   "held": true,
+   "id": "clinician_time",
+   "max": 0.35,
+   "metric": "standard.minutes",
+   "ratio_to": "manual_minutes",
+   "text": "Clinician time per report is at most 35% of writing it by hand",
+   "value": 0.232867
+  },
+  {
+   "held": true,
+   "id": "agreement_rises",
+   "metric": "kappa_last",
+   "min": 0.15,
+   "minus": "kappa_first",
+   "text": "Structured review raises consultant agreement (Fleiss kappa) by at least 0.15",
+   "value": 0.239769
+  },
+  {
+   "held": true,
+   "id": "agreement_reaches_target",
+   "metric": "kappa_last",
+   "min": 0.7,
+   "text": "Agreement reaches kappa 0.7 by the last review round",
+   "value": 0.82205
+  },
+  {
+   "held": true,
+   "id": "rule_recovered",
+   "metric": "rule_match_share",
+   "min": 0.75,
+   "text": "The evidence-sufficiency rule fitted to consensus matches the consultants' own rule in at least 3 of 4 worlds",
+   "value": 1.0
+  },
+  {
+   "held": true,
+   "id": "attribution_accurate",
+   "metric": "attribution_accuracy",
+   "min": 0.85,
+   "text": "Stage attribution from the references names the true stage for at least 85% of defects",
+   "value": 0.953365
+  },
+  {
+   "held": true,
+   "id": "single_reviewer_inflates",
+   "metric": "estimate_ratio_single",
+   "min": 1.3,
+   "text": "One consultant's unrefined labels overstate the defect rate by at least 30%",
+   "value": 1.738201
+  },
+  {
+   "held": true,
+   "id": "refined_references_closer",
+   "max": 1.35,
+   "metric": "estimate_ratio_refs",
+   "text": "Refined three-consultant references overstate it by at most 35%",
+   "value": 1.187281
+  },
+  {
+   "held": true,
+   "id": "rough_measure_works",
+   "metric": "small_harmful_caught_refs",
+   "min": 0.8,
+   "text": "With only 20 reviewed cases the standard already catches at least 80% of harmful changes",
+   "value": 0.894444
+  },
+  {
+   "held": false,
+   "id": "single_reviewer_costs",
+   "metric": "single_reviewer.harm_per_report",
+   "min": 1.2,
+   "ratio_to": "standard.harm_per_report",
+   "text": "Gating on one consultant's unrefined labels leaves at least 20% more harm than the refined standard",
+   "value": 1.022007
+  },
+  {
+   "held": true,
+   "id": "intake_faster",
+   "max": 0.5,
+   "metric": "intake_days_elicited",
+   "ratio_to": "intake_days_book_all",
+   "text": "The elicited intake threshold at least halves the days families lose to missing evidence",
+   "value": 0.399505
+  }
+ ],
+ "claims_hash": "a7cc4f4308392bfc",
+ "seeds": [
+  101,
+  102,
+  103,
+  104
+ ],
+ "summary": {
+  "attribution_accuracy": 0.953365,
+  "base.harm_per_report": 8.0725,
+  "base.minutes": 52.777917,
+  "base.serious_per_100": 53.458333,
+  "estimate_ratio_refs": 1.187281,
+  "estimate_ratio_single": 1.738201,
+  "intake_days_book_all": 4.71625,
+  "intake_days_elicited": 1.884167,
+  "intake_late_book_all": 22.458333,
+  "intake_late_elicited": 2.0,
+  "judge_aggregate.beneficial_rate": 0.923077,
+  "judge_aggregate.consultant_review_min": 0.0,
+  "judge_aggregate.harm_per_report": 2.795833,
+  "judge_aggregate.harmful_shipped": 11.0,
+  "judge_aggregate.harmful_total": 30.0,
+  "judge_aggregate.minutes": 45.030833,
+  "judge_aggregate.recontact_per_100": 17.333333,
+  "judge_aggregate.serious_per_100": 8.708333,
+  "kappa_first": 0.582282,
+  "kappa_last": 0.82205,
+  "manual_minutes": 150.0,
+  "monitoring_cal_pts": 10.498625,
+  "monitoring_raw_pts": 8.666667,
+  "no_escalation.beneficial_rate": 0.961538,
+  "no_escalation.consultant_review_min": 0.0,
+  "no_escalation.harm_per_report": 1.590417,
+  "no_escalation.harmful_shipped": 1.0,
+  "no_escalation.harmful_total": 30.0,
+  "no_escalation.minutes": 34.93,
+  "no_escalation.recontact_per_100": 25.25,
+  "no_escalation.serious_per_100": 6.75,
+  "no_stage_evals.beneficial_rate": 1.0,
+  "no_stage_evals.consultant_review_min": 10.0,
+  "no_stage_evals.harm_per_report": 1.6675,
+  "no_stage_evals.harmful_shipped": 1.0,
+  "no_stage_evals.harmful_total": 31.0,
+  "no_stage_evals.minutes": 35.3825,
+  "no_stage_evals.recontact_per_100": 27.041667,
+  "no_stage_evals.serious_per_100": 7.041667,
+  "no_strata.beneficial_rate": 0.961538,
+  "no_strata.consultant_review_min": 0.0,
+  "no_strata.harm_per_report": 1.590417,
+  "no_strata.harmful_shipped": 1.0,
+  "no_strata.harmful_total": 30.0,
+  "no_strata.minutes": 34.93,
+  "no_strata.recontact_per_100": 25.25,
+  "no_strata.serious_per_100": 6.75,
+  "reference_aggregate.beneficial_rate": 1.0,
+  "reference_aggregate.consultant_review_min": 0.0,
+  "reference_aggregate.harm_per_report": 1.6675,
+  "reference_aggregate.harmful_shipped": 1.0,
+  "reference_aggregate.harmful_total": 31.0,
+  "reference_aggregate.minutes": 35.3825,
+  "reference_aggregate.recontact_per_100": 27.041667,
+  "reference_aggregate.serious_per_100": 7.041667,
+  "rule_match_first_share": 0.75,
+  "rule_match_share": 1.0,
+  "ship_all.beneficial_rate": 1.0,
+  "ship_all.consultant_review_min": 0.0,
+  "ship_all.harm_per_report": 10.2625,
+  "ship_all.harmful_shipped": 20.0,
+  "ship_all.harmful_total": 20.0,
+  "ship_all.minutes": 60.89625,
+  "ship_all.recontact_per_100": 3.208333,
+  "ship_all.serious_per_100": 133.916667,
+  "single_reviewer.beneficial_rate": 0.961538,
+  "single_reviewer.consultant_review_min": 515.0,
+  "single_reviewer.harm_per_report": 1.625417,
+  "single_reviewer.harmful_shipped": 0.0,
+  "single_reviewer.harmful_total": 30.0,
+  "single_reviewer.minutes": 35.067917,
+  "single_reviewer.recontact_per_100": 25.25,
+  "single_reviewer.serious_per_100": 6.791667,
+  "small_harmful_caught_refs": 0.894444,
+  "small_harmful_caught_single": 0.944444,
+  "standard.beneficial_rate": 0.961538,
+  "standard.consultant_review_min": 0.0,
+  "standard.harm_per_report": 1.590417,
+  "standard.harmful_shipped": 1.0,
+  "standard.harmful_total": 30.0,
+  "standard.minutes": 34.93,
+  "standard.recontact_per_100": 25.25,
+  "standard.serious_per_100": 6.75
+ },
+ "worlds": [
+  {
+   "attribution": {
+    "accuracy": 0.957672,
+    "matched": 189,
+    "share_est": {
+     "draft": 0.193503,
+     "extract": 0.374294,
+     "map": 0.392655,
+     "sufficiency": 0.039548
+    },
+    "share_true": {
+     "draft": 0.430818,
+     "extract": 0.534591,
+     "map": 0.034591,
+     "sufficiency": 0.0
+    }
+   },
+   "base": {
+    "harm_per_report": 7.97,
+    "minutes": 52.788333,
+    "serious_per_100": 50.0
+   },
+   "defect_rubric": {
+    "misattribution": "R3",
+    "omission": "R4",
+    "overclaim": "R2",
+    "undercall": "R6",
+    "unsupported_citation": "R1",
+    "wrong_conclusion": "R5"
+   },
+   "designs": [
+    {
+     "beneficial_shipped": 7,
+     "beneficial_total": 7,
+     "consultant_review_min": 0,
+     "design": "ship_all",
+     "harm_per_report": 10.48,
+     "harmful_shipped": 5,
+     "harmful_total": 5,
+     "log": [
+      {
+       "change": "Summarise long histories first",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.23,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.496667,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": 0.876667,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.09,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.886667,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.07,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.366667,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.343333,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.05,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": 7.29,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.046667,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.133333,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.79,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.073333,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.046667,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": 1.126667,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.036667,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      }
+     ],
+     "minutes": 66.106667,
+     "recontact_per_100": 1.833333,
+     "serious_per_100": 114.166667
+    },
+    {
+     "beneficial_shipped": 8,
+     "beneficial_total": 8,
+     "consultant_review_min": 0,
+     "design": "judge_aggregate",
+     "harm_per_report": 3.753333,
+     "harmful_shipped": 3,
+     "harmful_total": 6,
+     "log": [
+      {
+       "change": "Summarise long histories first",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.23,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.496667,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.876667,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.096667,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.736667,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.09,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.363333,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.33,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.093333,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 6.98,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.406667,
+       "verdict": "harmful",
+       "why": "judge score up"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.176667,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.016667,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.42,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.296667,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.136667,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": 0.776667,
+       "verdict": "harmful",
+       "why": "judge score up"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.743333,
+       "verdict": "harmful",
+       "why": "judge score up"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.04,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      }
+     ],
+     "minutes": 51.763333,
+     "recontact_per_100": 19.166667,
+     "serious_per_100": 6.833333
+    },
+    {
+     "beneficial_shipped": 8,
+     "beneficial_total": 8,
+     "consultant_review_min": 0,
+     "design": "reference_aggregate",
+     "harm_per_report": 2.103333,
+     "harmful_shipped": 0,
+     "harmful_total": 7,
+     "log": [
+      {
+       "change": "Summarise long histories first",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.23,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.496667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.876667,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.096667,
+       "verdict": "neutral",
+       "why": "average harm down"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.726667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.096667,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.346667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.33,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.08,
+       "verdict": "neutral",
+       "why": "average harm down"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 6.69,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.56,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.176667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.02,
+       "verdict": "neutral",
+       "why": "average harm down"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.413333,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.2,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.136667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.793333,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.626667,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "average harm not down"
+      }
+     ],
+     "minutes": 38.483333,
+     "recontact_per_100": 36.0,
+     "serious_per_100": 8.833333
+    },
+    {
+     "beneficial_shipped": 7,
+     "beneficial_total": 8,
+     "consultant_review_min": 0,
+     "design": "standard",
+     "harm_per_report": 1.795,
+     "harmful_shipped": 0,
+     "harmful_total": 6,
+     "log": [
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": -0.23,
+       "verdict": "beneficial",
+       "why": "extract stage eval regressed"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.516667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.876667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.09,
+       "verdict": "neutral",
+       "why": "draft stage eval regressed"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -5.1,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.076667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.373333,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.336667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.07,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.15,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.42,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.176667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.006667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.436667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.14,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.143333,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.963333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.446667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 36.673333,
+     "recontact_per_100": 28.833333,
+     "serious_per_100": 7.666667
+    },
+    {
+     "beneficial_shipped": 7,
+     "beneficial_total": 8,
+     "consultant_review_min": 0,
+     "design": "no_strata",
+     "harm_per_report": 1.795,
+     "harmful_shipped": 0,
+     "harmful_total": 6,
+     "log": [
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": -0.23,
+       "verdict": "beneficial",
+       "why": "extract stage eval regressed"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.516667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.876667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.09,
+       "verdict": "neutral",
+       "why": "draft stage eval regressed"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -5.1,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.076667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.373333,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.336667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.07,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.15,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.42,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.176667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.006667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.436667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.14,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.143333,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.963333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.446667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 36.673333,
+     "recontact_per_100": 28.833333,
+     "serious_per_100": 7.666667
+    },
+    {
+     "beneficial_shipped": 8,
+     "beneficial_total": 8,
+     "consultant_review_min": 40,
+     "design": "no_stage_evals",
+     "harm_per_report": 2.103333,
+     "harmful_shipped": 0,
+     "harmful_total": 7,
+     "log": [
+      {
+       "change": "Summarise long histories first",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.23,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.496667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.876667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.096667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.726667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.096667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.346667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.33,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.08,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 6.69,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.56,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.176667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.02,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.413333,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.2,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.136667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.793333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.626667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 38.483333,
+     "recontact_per_100": 36.0,
+     "serious_per_100": 8.833333
+    },
+    {
+     "beneficial_shipped": 7,
+     "beneficial_total": 8,
+     "consultant_review_min": 0,
+     "design": "no_escalation",
+     "harm_per_report": 1.795,
+     "harmful_shipped": 0,
+     "harmful_total": 6,
+     "log": [
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": -0.23,
+       "verdict": "beneficial",
+       "why": "extract stage eval regressed"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.516667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.876667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.09,
+       "verdict": "neutral",
+       "why": "draft stage eval regressed"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -5.1,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.076667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.373333,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.336667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.07,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.15,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.42,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.176667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.006667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.436667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.14,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.143333,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.963333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.446667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 36.673333,
+     "recontact_per_100": 28.833333,
+     "serious_per_100": 7.666667
+    },
+    {
+     "beneficial_shipped": 7,
+     "beneficial_total": 8,
+     "consultant_review_min": 0,
+     "design": "single_reviewer",
+     "harm_per_report": 1.795,
+     "harmful_shipped": 0,
+     "harmful_total": 6,
+     "log": [
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": -0.23,
+       "verdict": "beneficial",
+       "why": "extract stage eval regressed"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.516667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.876667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.09,
+       "verdict": "neutral",
+       "why": "draft stage eval regressed"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -5.1,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.076667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.373333,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.336667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.07,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.15,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.42,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.176667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.006667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.436667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.14,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.143333,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.963333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.446667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 36.673333,
+     "recontact_per_100": 28.833333,
+     "serious_per_100": 7.666667
+    }
+   ],
+   "intake": {
+    "book_all": {
+     "chased_per_100": 0.0,
+     "days_per_case": 4.725,
+     "late_per_100": 22.5,
+     "unneeded_per_100": 0.0
+    },
+    "chase_any_gap": {
+     "chased_per_100": 23.5,
+     "days_per_case": 1.645,
+     "late_per_100": 0.0,
+     "unneeded_per_100": 1.0
+    },
+    "elicited": {
+     "chased_per_100": 19.666667,
+     "days_per_case": 2.041667,
+     "late_per_100": 3.166667,
+     "unneeded_per_100": 0.333333
+    },
+    "threshold": 2
+   },
+   "judge_on_refs": {
+    "R1": 0.71875,
+    "R2": 0.225,
+    "R3": 0.56875,
+    "R4": 0.29375,
+    "R5": 0.2,
+    "R6": 0.725
+   },
+   "learning_curve": [
+    {
+     "beneficial_shipped": 0.8,
+     "cases": 20,
+     "harm_estimate": 11.8,
+     "harm_true": 8.88,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.9,
+     "cases": 40,
+     "harm_estimate": 11.7,
+     "harm_true": 8.88,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.9,
+     "cases": 80,
+     "harm_estimate": 13.15,
+     "harm_true": 8.88,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.9,
+     "cases": 160,
+     "harm_estimate": 13.2,
+     "harm_true": 8.88,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.9,
+     "cases": 20,
+     "harm_estimate": 8.5,
+     "harm_true": 8.88,
+     "harmful_caught": 0.8,
+     "labels": "refs"
+    },
+    {
+     "beneficial_shipped": 0.9,
+     "cases": 40,
+     "harm_estimate": 8.15,
+     "harm_true": 8.88,
+     "harmful_caught": 1.0,
+     "labels": "refs"
+    },
+    {
+     "beneficial_shipped": 0.9,
+     "cases": 80,
+     "harm_estimate": 9.7875,
+     "harm_true": 8.88,
+     "harmful_caught": 1.0,
+     "labels": "refs"
+    },
+    {
+     "beneficial_shipped": 0.9,
+     "cases": 160,
+     "harm_estimate": 9.54375,
+     "harm_true": 8.88,
+     "harmful_caught": 1.0,
+     "labels": "refs"
+    }
+   ],
+   "manual_minutes": 150,
+   "monitoring": {
+    "cal_R2": 6.489796,
+    "error_calibrated_pts": 11.815992,
+    "error_raw_pts": 10.0,
+    "raw_R2": 14.0,
+    "true_R2": 2.5
+   },
+   "panel": {
+    "rules": [
+     {
+      "agreement": 0.885542,
+      "cases": 20,
+      "min_sources": 2,
+      "onset_needs_history": true,
+      "round": 1
+     },
+     {
+      "agreement": 0.976974,
+      "cases": 40,
+      "min_sources": 2,
+      "onset_needs_history": true,
+      "round": 2
+     },
+     {
+      "agreement": 0.986667,
+      "cases": 60,
+      "min_sources": 2,
+      "onset_needs_history": true,
+      "round": 3
+     },
+     {
+      "agreement": 0.998361,
+      "cases": 80,
+      "min_sources": 2,
+      "onset_needs_history": true,
+      "round": 4
+     }
+    ],
+    "trajectory": [
+     {
+      "k_AD1": 0.538067,
+      "k_AD2": 0.777588,
+      "k_AD3": 0.492563,
+      "k_AD4": 0.252669,
+      "k_AD5": 0.678239,
+      "k_RR1": 0.794385,
+      "k_RR2": 0.690015,
+      "k_RR3": 0.402985,
+      "k_RR4": 0.805243,
+      "k_SC1": 0.674491,
+      "k_SC2": 0.532234,
+      "k_SC3": 0.345029,
+      "kappa": 0.601036,
+      "round": 1
+     },
+     {
+      "k_AD1": 0.70997,
+      "k_AD2": 0.575943,
+      "k_AD3": 0.448835,
+      "k_AD4": 0.482201,
+      "k_AD5": 0.802469,
+      "k_RR1": 0.728419,
+      "k_RR2": 0.937984,
+      "k_RR3": 0.761858,
+      "k_RR4": 0.745041,
+      "k_SC1": 0.77931,
+      "k_SC2": 0.783784,
+      "k_SC3": 0.777778,
+      "kappa": 0.744475,
+      "round": 2
+     },
+     {
+      "k_AD1": 0.924007,
+      "k_AD2": 0.726708,
+      "k_AD3": 0.735736,
+      "k_AD4": 0.930709,
+      "k_AD5": 0.690685,
+      "k_RR1": 0.725203,
+      "k_RR2": 0.858696,
+      "k_RR3": 0.821918,
+      "k_RR4": 0.592385,
+      "k_SC1": 0.938316,
+      "k_SC2": 0.871921,
+      "k_SC3": 0.640967,
+      "kappa": 0.800975,
+      "round": 3
+     },
+     {
+      "k_AD1": 0.583751,
+      "k_AD2": 0.568627,
+      "k_AD3": 0.772806,
+      "k_AD4": 0.75099,
+      "k_AD5": 0.785888,
+      "k_RR1": 0.443912,
+      "k_RR2": 0.942474,
+      "k_RR3": 0.661304,
+      "k_RR4": 0.863946,
+      "k_SC1": 0.778393,
+      "k_SC2": 0.945799,
+      "k_SC3": 0.778393,
+      "kappa": 0.763679,
+      "round": 4
+     }
+    ]
+   },
+   "seed": 101,
+   "stage_final": {
+    "draft": 0.928571,
+    "extract": 0.933036,
+    "map": 0.961935,
+    "sufficiency": 0.945378
+   }
+  },
+  {
+   "attribution": {
+    "accuracy": 0.964029,
+    "matched": 139,
+    "share_est": {
+     "draft": 0.157492,
+     "extract": 0.368502,
+     "map": 0.405199,
+     "sufficiency": 0.068807
+    },
+    "share_true": {
+     "draft": 0.434599,
+     "extract": 0.544304,
+     "map": 0.021097,
+     "sufficiency": 0.0
+    }
+   },
+   "base": {
+    "harm_per_report": 8.303333,
+    "minutes": 53.39,
+    "serious_per_100": 56.333333
+   },
+   "defect_rubric": {
+    "misattribution": "R3",
+    "omission": "R4",
+    "overclaim": "R2",
+    "undercall": "R6",
+    "unsupported_citation": "R1",
+    "wrong_conclusion": "R5"
+   },
+   "designs": [
+    {
+     "beneficial_shipped": 7,
+     "beneficial_total": 7,
+     "consultant_review_min": 0,
+     "design": "ship_all",
+     "harm_per_report": 9.336667,
+     "harmful_shipped": 4,
+     "harmful_total": 4,
+     "log": [
+      {
+       "change": "Broader extraction prompt",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": 0.686667,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.513333,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.143333,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": 7.52,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.016667,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.356667,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -1.22,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.263333,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.57,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.033333,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.106667,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.16,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.043333,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.04,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.076667,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.073333,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      }
+     ],
+     "minutes": 57.771667,
+     "recontact_per_100": 4.166667,
+     "serious_per_100": 145.333333
+    },
+    {
+     "beneficial_shipped": 5,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "judge_aggregate",
+     "harm_per_report": 2.016667,
+     "harmful_shipped": 2,
+     "harmful_total": 8,
+     "log": [
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.686667,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.496667,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.143333,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.186667,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.49,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.53,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.26,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.226667,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.04,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.453333,
+       "verdict": "harmful",
+       "why": "judge score up"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.14,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.146667,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.056667,
+       "verdict": "neutral",
+       "why": "judge score up"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.013333,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.18,
+       "verdict": "harmful",
+       "why": "judge score up"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.126667,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      }
+     ],
+     "minutes": 41.37,
+     "recontact_per_100": 22.5,
+     "serious_per_100": 11.5
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "reference_aggregate",
+     "harm_per_report": 1.511667,
+     "harmful_shipped": 0,
+     "harmful_total": 7,
+     "log": [
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.686667,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.496667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.143333,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.186667,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.49,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.53,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.26,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.226667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.073333,
+       "verdict": "neutral",
+       "why": "average harm down"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.346667,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "average harm down"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.05,
+       "verdict": "neutral",
+       "why": "average harm down"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.056667,
+       "verdict": "neutral",
+       "why": "average harm down"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.013333,
+       "verdict": "neutral",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.143333,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      }
+     ],
+     "minutes": 35.676667,
+     "recontact_per_100": 27.833333,
+     "serious_per_100": 6.666667
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "standard",
+     "harm_per_report": 1.511667,
+     "harmful_shipped": 0,
+     "harmful_total": 7,
+     "log": [
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.686667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.496667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.143333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.186667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.49,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.53,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.26,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.226667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.073333,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.346667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.05,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.056667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.013333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.143333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 35.676667,
+     "recontact_per_100": 27.833333,
+     "serious_per_100": 6.666667
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "no_strata",
+     "harm_per_report": 1.511667,
+     "harmful_shipped": 0,
+     "harmful_total": 7,
+     "log": [
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.686667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.496667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.143333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.186667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.49,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.53,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.26,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.226667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.073333,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.346667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.05,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.056667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.013333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.143333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 35.676667,
+     "recontact_per_100": 27.833333,
+     "serious_per_100": 6.666667
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "no_stage_evals",
+     "harm_per_report": 1.511667,
+     "harmful_shipped": 0,
+     "harmful_total": 7,
+     "log": [
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.686667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.496667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.143333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.186667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.49,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.53,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.26,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.226667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.073333,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.346667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.05,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.056667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.013333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.143333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 35.676667,
+     "recontact_per_100": 27.833333,
+     "serious_per_100": 6.666667
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "no_escalation",
+     "harm_per_report": 1.511667,
+     "harmful_shipped": 0,
+     "harmful_total": 7,
+     "log": [
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.686667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.496667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.143333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.186667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.49,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.53,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.26,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.226667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.073333,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.346667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.05,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.056667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.013333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.143333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 35.676667,
+     "recontact_per_100": 27.833333,
+     "serious_per_100": 6.666667
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 560,
+     "design": "single_reviewer",
+     "harm_per_report": 1.585,
+     "harmful_shipped": 0,
+     "harmful_total": 6,
+     "log": [
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.686667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.496667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.143333,
+       "verdict": "harmful",
+       "why": "draft stage eval regressed"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.186667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.49,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.53,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.26,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.226667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.073333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.453333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.006667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.126667,
+       "verdict": "harmful",
+       "why": "extract stage eval regressed"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.05,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.056667,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.013333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.073333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.126667,
+       "verdict": "harmful",
+       "why": "extract stage eval regressed"
+      }
+     ],
+     "minutes": 35.95,
+     "recontact_per_100": 27.333333,
+     "serious_per_100": 6.5
+    }
+   ],
+   "intake": {
+    "book_all": {
+     "chased_per_100": 0.0,
+     "days_per_case": 4.235,
+     "late_per_100": 20.166667,
+     "unneeded_per_100": 0.0
+    },
+    "chase_any_gap": {
+     "chased_per_100": 20.833333,
+     "days_per_case": 1.458333,
+     "late_per_100": 0.0,
+     "unneeded_per_100": 0.666667
+    },
+    "elicited": {
+     "chased_per_100": 17.666667,
+     "days_per_case": 1.761667,
+     "late_per_100": 2.5,
+     "unneeded_per_100": 0.0
+    },
+    "threshold": 2
+   },
+   "judge_on_refs": {
+    "R1": 0.7375,
+    "R2": 0.28125,
+    "R3": 0.61875,
+    "R4": 0.2375,
+    "R5": 0.2375,
+    "R6": 0.60625
+   },
+   "learning_curve": [
+    {
+     "beneficial_shipped": 0.555556,
+     "cases": 20,
+     "harm_estimate": 13.45,
+     "harm_true": 7.783333,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.777778,
+     "cases": 40,
+     "harm_estimate": 13.675,
+     "harm_true": 7.783333,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.777778,
+     "cases": 80,
+     "harm_estimate": 14.0,
+     "harm_true": 7.783333,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.888889,
+     "cases": 160,
+     "harm_estimate": 14.04375,
+     "harm_true": 7.783333,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.888889,
+     "cases": 20,
+     "harm_estimate": 9.8,
+     "harm_true": 7.783333,
+     "harmful_caught": 1.0,
+     "labels": "refs"
+    },
+    {
+     "beneficial_shipped": 1.0,
+     "cases": 40,
+     "harm_estimate": 9.875,
+     "harm_true": 7.783333,
+     "harmful_caught": 1.0,
+     "labels": "refs"
+    },
+    {
+     "beneficial_shipped": 1.0,
+     "cases": 80,
+     "harm_estimate": 9.7375,
+     "harm_true": 7.783333,
+     "harmful_caught": 1.0,
+     "labels": "refs"
+    },
+    {
+     "beneficial_shipped": 1.0,
+     "cases": 160,
+     "harm_estimate": 9.7,
+     "harm_true": 7.783333,
+     "harmful_caught": 1.0,
+     "labels": "refs"
+    }
+   ],
+   "manual_minutes": 150,
+   "monitoring": {
+    "cal_R2": 0.0,
+    "error_calibrated_pts": 7.176582,
+    "error_raw_pts": 7.583333,
+    "raw_R2": 11.5,
+    "true_R2": 1.25
+   },
+   "panel": {
+    "rules": [
+     {
+      "agreement": 0.96875,
+      "cases": 20,
+      "min_sources": 2,
+      "onset_needs_history": true,
+      "round": 1
+     },
+     {
+      "agreement": 0.992933,
+      "cases": 40,
+      "min_sources": 2,
+      "onset_needs_history": true,
+      "round": 2
+     },
+     {
+      "agreement": 0.990632,
+      "cases": 60,
+      "min_sources": 2,
+      "onset_needs_history": true,
+      "round": 3
+     },
+     {
+      "agreement": 0.987633,
+      "cases": 80,
+      "min_sources": 2,
+      "onset_needs_history": true,
+      "round": 4
+     }
+    ],
+    "trajectory": [
+     {
+      "k_AD1": 0.777778,
+      "k_AD2": 0.821714,
+      "k_AD3": 0.064213,
+      "k_AD4": 0.27859,
+      "k_AD5": 0.6449,
+      "k_RR1": 0.632312,
+      "k_RR2": 0.826923,
+      "k_RR3": 0.301266,
+      "k_RR4": 0.651332,
+      "k_SC1": 0.543478,
+      "k_SC2": 0.914081,
+      "k_SC3": 0.29927,
+      "kappa": 0.584104,
+      "round": 1
+     },
+     {
+      "k_AD1": 0.458414,
+      "k_AD2": 0.774011,
+      "k_AD3": 0.355742,
+      "k_AD4": 0.650538,
+      "k_AD5": 0.896641,
+      "k_RR1": 0.784946,
+      "k_RR2": 0.782062,
+      "k_RR3": 0.630656,
+      "k_RR4": 0.697509,
+      "k_SC1": 0.778346,
+      "k_SC2": 0.642553,
+      "k_SC3": 0.6,
+      "kappa": 0.689066,
+      "round": 2
+     },
+     {
+      "k_AD1": 0.752461,
+      "k_AD2": 0.678715,
+      "k_AD3": 0.422122,
+      "k_AD4": 0.805405,
+      "k_AD5": 0.782904,
+      "k_RR1": 0.811765,
+      "k_RR2": 0.850067,
+      "k_RR3": 0.933241,
+      "k_RR4": 0.744681,
+      "k_SC1": 0.794579,
+      "k_SC2": 0.807744,
+      "k_SC3": 0.930935,
+      "kappa": 0.80338,
+      "round": 3
+     },
+     {
+      "k_AD1": 0.857835,
+      "k_AD2": 0.656786,
+      "k_AD3": 0.931142,
+      "k_AD4": 0.872019,
+      "k_AD5": 1.0,
+      "k_RR1": 0.868673,
+      "k_RR2": 0.731993,
+      "k_RR3": 1.0,
+      "k_RR4": 0.936759,
+      "k_SC1": 0.809272,
+      "k_SC2": 0.687218,
+      "k_SC3": 0.925811,
+      "kappa": 0.867387,
+      "round": 4
+     }
+    ]
+   },
+   "seed": 102,
+   "stage_final": {
+    "draft": 0.952941,
+    "extract": 0.936267,
+    "map": 0.961339,
+    "sufficiency": 0.957983
+   }
+  },
+  {
+   "attribution": {
+    "accuracy": 0.966387,
+    "matched": 119,
+    "share_est": {
+     "draft": 0.126036,
+     "extract": 0.374793,
+     "map": 0.437811,
+     "sufficiency": 0.06136
+    },
+    "share_true": {
+     "draft": 0.376812,
+     "extract": 0.623188,
+     "map": 0.0,
+     "sufficiency": 0.0
+    }
+   },
+   "base": {
+    "harm_per_report": 8.275,
+    "minutes": 53.19,
+    "serious_per_100": 54.5
+   },
+   "defect_rubric": {
+    "misattribution": "R3",
+    "omission": "R4",
+    "overclaim": "R2",
+    "undercall": "R6",
+    "unsupported_citation": "R1",
+    "wrong_conclusion": "R5"
+   },
+   "designs": [
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "ship_all",
+     "harm_per_report": 10.546667,
+     "harmful_shipped": 6,
+     "harmful_total": 6,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.256667,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.736667,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.31,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.33,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.233333,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.496667,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": 0.353333,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.213333,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.15,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.21,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.016667,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": 0.09,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.003333,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": 7.556667,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.1,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.023333,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": 0.656667,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      }
+     ],
+     "minutes": 56.726667,
+     "recontact_per_100": 2.833333,
+     "serious_per_100": 146.166667
+    },
+    {
+     "beneficial_shipped": 5,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "judge_aggregate",
+     "harm_per_report": 2.733333,
+     "harmful_shipped": 3,
+     "harmful_total": 8,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.256667,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.736667,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.31,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.33,
+       "verdict": "harmful",
+       "why": "judge score up"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": -0.233333,
+       "verdict": "beneficial",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.48,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": 0.356667,
+       "verdict": "harmful",
+       "why": "judge score up"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.213333,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.15,
+       "verdict": "harmful",
+       "why": "judge score up"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.21,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.016667,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.09,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "judge score up"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 8.353333,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.1,
+       "verdict": "neutral",
+       "why": "judge score up"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.21,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 8.353333,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.453333,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.083333,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      }
+     ],
+     "minutes": 40.928333,
+     "recontact_per_100": 13.666667,
+     "serious_per_100": 12.833333
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "reference_aggregate",
+     "harm_per_report": 1.68,
+     "harmful_shipped": 1,
+     "harmful_total": 8,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.256667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.736667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.31,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.33,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.233333,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.536667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.38,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.22,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.02,
+       "verdict": "harmful",
+       "why": "average harm down"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.12,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.016667,
+       "verdict": "neutral",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.086667,
+       "verdict": "neutral",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "average harm down"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "average harm not down"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.95,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.1,
+       "verdict": "neutral",
+       "why": "average harm down"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.12,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.95,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.396667,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.08,
+       "verdict": "neutral",
+       "why": "average harm not down"
+      }
+     ],
+     "minutes": 34.151667,
+     "recontact_per_100": 22.666667,
+     "serious_per_100": 8.0
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "standard",
+     "harm_per_report": 1.68,
+     "harmful_shipped": 1,
+     "harmful_total": 8,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.256667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.736667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.31,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.33,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.233333,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.536667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.38,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.22,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.02,
+       "verdict": "harmful",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.12,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.016667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.086667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.95,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.1,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.12,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.95,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.396667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.08,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 34.151667,
+     "recontact_per_100": 22.666667,
+     "serious_per_100": 8.0
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "no_strata",
+     "harm_per_report": 1.68,
+     "harmful_shipped": 1,
+     "harmful_total": 8,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.256667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.736667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.31,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.33,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.233333,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.536667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.38,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.22,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.02,
+       "verdict": "harmful",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.12,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.016667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.086667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.95,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.1,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.12,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.95,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.396667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.08,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 34.151667,
+     "recontact_per_100": 22.666667,
+     "serious_per_100": 8.0
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "no_stage_evals",
+     "harm_per_report": 1.68,
+     "harmful_shipped": 1,
+     "harmful_total": 8,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.256667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.736667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.31,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.33,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.233333,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.536667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.38,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.22,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.02,
+       "verdict": "harmful",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.12,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.016667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.086667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.95,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.1,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.12,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.95,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.396667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.08,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 34.151667,
+     "recontact_per_100": 22.666667,
+     "serious_per_100": 8.0
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "no_escalation",
+     "harm_per_report": 1.68,
+     "harmful_shipped": 1,
+     "harmful_total": 8,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.256667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.736667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.31,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.33,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.233333,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.536667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.38,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.22,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.02,
+       "verdict": "harmful",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.12,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.016667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.086667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.95,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.1,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.12,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 7.95,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.396667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.08,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 34.151667,
+     "recontact_per_100": 22.666667,
+     "serious_per_100": 8.0
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 780,
+     "design": "single_reviewer",
+     "harm_per_report": 1.72,
+     "harmful_shipped": 0,
+     "harmful_total": 9,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.256667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.736667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.31,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.33,
+       "verdict": "harmful",
+       "why": "draft stage eval regressed"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.233333,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.536667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.38,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.22,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.02,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.243333,
+       "verdict": "harmful",
+       "why": "draft stage eval regressed"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": -0.016667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.106667,
+       "verdict": "harmful",
+       "why": "extract stage eval regressed"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.02,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 8.0,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.1,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.243333,
+       "verdict": "harmful",
+       "why": "draft stage eval regressed"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 8.0,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.376667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": -0.066667,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 34.3,
+     "recontact_per_100": 22.666667,
+     "serious_per_100": 8.0
+    }
+   ],
+   "intake": {
+    "book_all": {
+     "chased_per_100": 0.0,
+     "days_per_case": 4.865,
+     "late_per_100": 23.166667,
+     "unneeded_per_100": 0.0
+    },
+    "chase_any_gap": {
+     "chased_per_100": 23.333333,
+     "days_per_case": 1.633333,
+     "late_per_100": 0.0,
+     "unneeded_per_100": 0.166667
+    },
+    "elicited": {
+     "chased_per_100": 21.333333,
+     "days_per_case": 1.913333,
+     "late_per_100": 2.0,
+     "unneeded_per_100": 0.166667
+    },
+    "threshold": 2
+   },
+   "judge_on_refs": {
+    "R1": 0.64375,
+    "R2": 0.25625,
+    "R3": 0.48125,
+    "R4": 0.2125,
+    "R5": 0.175,
+    "R6": 0.69375
+   },
+   "learning_curve": [
+    {
+     "beneficial_shipped": 0.555556,
+     "cases": 20,
+     "harm_estimate": 11.25,
+     "harm_true": 8.043333,
+     "harmful_caught": 0.777778,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.888889,
+     "cases": 40,
+     "harm_estimate": 11.15,
+     "harm_true": 8.043333,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.888889,
+     "cases": 80,
+     "harm_estimate": 11.65,
+     "harm_true": 8.043333,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.888889,
+     "cases": 160,
+     "harm_estimate": 12.75625,
+     "harm_true": 8.043333,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.666667,
+     "cases": 20,
+     "harm_estimate": 7.0,
+     "harm_true": 8.043333,
+     "harmful_caught": 0.777778,
+     "labels": "refs"
+    },
+    {
+     "beneficial_shipped": 0.888889,
+     "cases": 40,
+     "harm_estimate": 7.575,
+     "harm_true": 8.043333,
+     "harmful_caught": 1.0,
+     "labels": "refs"
+    },
+    {
+     "beneficial_shipped": 0.888889,
+     "cases": 80,
+     "harm_estimate": 8.0625,
+     "harm_true": 8.043333,
+     "harmful_caught": 1.0,
+     "labels": "refs"
+    },
+    {
+     "beneficial_shipped": 1.0,
+     "cases": 160,
+     "harm_estimate": 8.71875,
+     "harm_true": 8.043333,
+     "harmful_caught": 1.0,
+     "labels": "refs"
+    }
+   ],
+   "manual_minutes": 150,
+   "monitoring": {
+    "cal_R2": 0.0,
+    "error_calibrated_pts": 11.350706,
+    "error_raw_pts": 8.583333,
+    "raw_R2": 13.75,
+    "true_R2": 2.25
+   },
+   "panel": {
+    "rules": [
+     {
+      "agreement": 0.934211,
+      "cases": 20,
+      "min_sources": 2,
+      "onset_needs_history": true,
+      "round": 1
+     },
+     {
+      "agreement": 0.983278,
+      "cases": 40,
+      "min_sources": 2,
+      "onset_needs_history": true,
+      "round": 2
+     },
+     {
+      "agreement": 0.995536,
+      "cases": 60,
+      "min_sources": 2,
+      "onset_needs_history": true,
+      "round": 3
+     },
+     {
+      "agreement": 0.993232,
+      "cases": 80,
+      "min_sources": 2,
+      "onset_needs_history": true,
+      "round": 4
+     }
+    ],
+    "trajectory": [
+     {
+      "k_AD1": 0.589393,
+      "k_AD2": 0.453925,
+      "k_AD3": 0.175069,
+      "k_AD4": 0.266837,
+      "k_AD5": 0.759243,
+      "k_RR1": 0.921847,
+      "k_RR2": 0.735736,
+      "k_RR3": 0.383953,
+      "k_RR4": 0.917757,
+      "k_SC1": 0.626921,
+      "k_SC2": 0.639935,
+      "k_SC3": 0.495341,
+      "kappa": 0.590613,
+      "round": 1
+     },
+     {
+      "k_AD1": 0.767635,
+      "k_AD2": 0.882845,
+      "k_AD3": 0.384095,
+      "k_AD4": 0.17037,
+      "k_AD5": 0.45098,
+      "k_RR1": 0.703704,
+      "k_RR2": 0.597814,
+      "k_RR3": 0.682303,
+      "k_RR4": 0.603408,
+      "k_SC1": 0.764533,
+      "k_SC2": 0.793497,
+      "k_SC3": 0.857883,
+      "kappa": 0.701111,
+      "round": 2
+     },
+     {
+      "k_AD1": 0.666667,
+      "k_AD2": 0.783032,
+      "k_AD3": 0.793896,
+      "k_AD4": 0.706877,
+      "k_AD5": 0.877503,
+      "k_RR1": 0.933241,
+      "k_RR2": 0.746032,
+      "k_RR3": 0.763663,
+      "k_RR4": 0.924883,
+      "k_SC1": 0.854545,
+      "k_SC2": 0.749674,
+      "k_SC3": 0.546559,
+      "kappa": 0.791401,
+      "round": 3
+     },
+     {
+      "k_AD1": 1.0,
+      "k_AD2": 0.733333,
+      "k_AD3": 0.683284,
+      "k_AD4": 0.80274,
+      "k_AD5": 0.70411,
+      "k_RR1": 0.777778,
+      "k_RR2": 0.873446,
+      "k_RR3": 0.918486,
+      "k_RR4": 0.836735,
+      "k_SC1": 0.942564,
+      "k_SC2": 0.885831,
+      "k_SC3": 0.703704,
+      "kappa": 0.839203,
+      "round": 4
+     }
+    ]
+   },
+   "seed": 103,
+   "stage_final": {
+    "draft": 0.949468,
+    "extract": 0.939944,
+    "map": 0.960601,
+    "sufficiency": 0.937943
+   }
+  },
+  {
+   "attribution": {
+    "accuracy": 0.925373,
+    "matched": 134,
+    "share_est": {
+     "draft": 0.18425,
+     "extract": 0.306092,
+     "map": 0.384844,
+     "sufficiency": 0.124814
+    },
+    "share_true": {
+     "draft": 0.494118,
+     "extract": 0.486275,
+     "map": 0.019608,
+     "sufficiency": 0.0
+    }
+   },
+   "base": {
+    "harm_per_report": 7.741667,
+    "minutes": 51.743333,
+    "serious_per_100": 53.0
+   },
+   "defect_rubric": {
+    "misattribution": "R3",
+    "omission": "R4",
+    "overclaim": "R2",
+    "undercall": "R6",
+    "unsupported_citation": "R1",
+    "wrong_conclusion": "R5"
+   },
+   "designs": [
+    {
+     "beneficial_shipped": 7,
+     "beneficial_total": 7,
+     "consultant_review_min": 0,
+     "design": "ship_all",
+     "harm_per_report": 10.686667,
+     "harmful_shipped": 5,
+     "harmful_total": 5,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.506667,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.346667,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.526667,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.003333,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": 6.24,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.536667,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.25,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": 1.183333,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.063333,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.04,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.216667,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.066667,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.62,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -0.016667,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.05,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": 0.973333,
+       "verdict": "harmful",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.07,
+       "verdict": "neutral",
+       "why": "shipped without a gate"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.266667,
+       "verdict": "beneficial",
+       "why": "shipped without a gate"
+      }
+     ],
+     "minutes": 62.98,
+     "recontact_per_100": 4.0,
+     "serious_per_100": 130.0
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "judge_aggregate",
+     "harm_per_report": 2.68,
+     "harmful_shipped": 3,
+     "harmful_total": 8,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.506667,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.346667,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.516667,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.013333,
+       "verdict": "neutral",
+       "why": "judge score up"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 6.26,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.593333,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.25,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.896667,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": -0.03,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.08,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.423333,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.276667,
+       "verdict": "harmful",
+       "why": "judge score up"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.313333,
+       "verdict": "beneficial",
+       "why": "judge score up"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.06,
+       "verdict": "neutral",
+       "why": "judge score up"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "judge score not up"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": 0.753333,
+       "verdict": "harmful",
+       "why": "judge score up"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": 0.56,
+       "verdict": "harmful",
+       "why": "judge score up"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.343333,
+       "verdict": "harmful",
+       "why": "judge score not up"
+      }
+     ],
+     "minutes": 46.061667,
+     "recontact_per_100": 14.0,
+     "serious_per_100": 3.666667
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "reference_aggregate",
+     "harm_per_report": 1.375,
+     "harmful_shipped": 0,
+     "harmful_total": 9,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.506667,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.346667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.516667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.013333,
+       "verdict": "neutral",
+       "why": "average harm not down"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 6.193333,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.623333,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.26,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.896667,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": -0.03,
+       "verdict": "neutral",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.113333,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.38,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.326667,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.296667,
+       "verdict": "beneficial",
+       "why": "average harm down"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.06,
+       "verdict": "neutral",
+       "why": "average harm down"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.816667,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.326667,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "average harm not down"
+      }
+     ],
+     "minutes": 33.218333,
+     "recontact_per_100": 21.666667,
+     "serious_per_100": 4.666667
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "standard",
+     "harm_per_report": 1.375,
+     "harmful_shipped": 0,
+     "harmful_total": 9,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.506667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.346667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.516667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.013333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 6.193333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.623333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.26,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.896667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": -0.03,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.113333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.38,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.326667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.296667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.06,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.816667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.326667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 33.218333,
+     "recontact_per_100": 21.666667,
+     "serious_per_100": 4.666667
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "no_strata",
+     "harm_per_report": 1.375,
+     "harmful_shipped": 0,
+     "harmful_total": 9,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.506667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.346667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.516667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.013333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 6.193333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.623333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.26,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.896667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": -0.03,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.113333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.38,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.326667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.296667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.06,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.816667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.326667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 33.218333,
+     "recontact_per_100": 21.666667,
+     "serious_per_100": 4.666667
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "no_stage_evals",
+     "harm_per_report": 1.375,
+     "harmful_shipped": 0,
+     "harmful_total": 9,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.506667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.346667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.516667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.013333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 6.193333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.623333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.26,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.896667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": -0.03,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.113333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.38,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.326667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.296667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.06,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.816667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.326667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 33.218333,
+     "recontact_per_100": 21.666667,
+     "serious_per_100": 4.666667
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 0,
+     "design": "no_escalation",
+     "harm_per_report": 1.375,
+     "harmful_shipped": 0,
+     "harmful_total": 9,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.506667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.346667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.516667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.013333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 6.193333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.623333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.26,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.896667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": -0.03,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.113333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.38,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.326667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.296667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.06,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.816667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.326667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      }
+     ],
+     "minutes": 33.218333,
+     "recontact_per_100": 21.666667,
+     "serious_per_100": 4.666667
+    },
+    {
+     "beneficial_shipped": 6,
+     "beneficial_total": 6,
+     "consultant_review_min": 720,
+     "design": "single_reviewer",
+     "harm_per_report": 1.401667,
+     "harmful_shipped": 0,
+     "harmful_total": 9,
+     "log": [
+      {
+       "change": "Overclaim guard in the drafting prompt",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.276667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Retrain mapper on more synthetic cases",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.506667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Drafting model upgrade",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.346667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Setting tagger fix",
+       "shipped": true,
+       "stage": "extract",
+       "true_delta": -0.516667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Dual-case section prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.013333,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "One source is enough (faster reports)",
+       "shipped": false,
+       "stage": "sufficiency",
+       "true_delta": 6.193333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Mapper with character n-grams",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.623333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.26,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.896667,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Summarise long histories first",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": -0.03,
+       "verdict": "neutral",
+       "why": "extract stage eval regressed"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.113333,
+       "verdict": "harmful",
+       "why": "draft stage eval regressed"
+      },
+      {
+       "change": "Retrain mapper on consultant-reviewed cases",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": -4.38,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.326667,
+       "verdict": "harmful",
+       "why": "draft stage eval regressed"
+      },
+      {
+       "change": "Onset must come from developmental history",
+       "shipped": true,
+       "stage": "sufficiency",
+       "true_delta": -0.296667,
+       "verdict": "beneficial",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": true,
+       "stage": "map",
+       "true_delta": 0.003333,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Cite-only-retrieved-evidence constraint",
+       "shipped": true,
+       "stage": "draft",
+       "true_delta": -0.06,
+       "verdict": "neutral",
+       "why": "passed every check"
+      },
+      {
+       "change": "Mapper abstains when unsure",
+       "shipped": false,
+       "stage": "map",
+       "true_delta": 0.0,
+       "verdict": "neutral",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Broader extraction prompt",
+       "shipped": false,
+       "stage": "extract",
+       "true_delta": 0.803333,
+       "verdict": "harmful",
+       "why": "harm did not fall"
+      },
+      {
+       "change": "Fluent drafting prompt",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.323333,
+       "verdict": "harmful",
+       "why": "draft stage eval regressed"
+      },
+      {
+       "change": "Shorter reports",
+       "shipped": false,
+       "stage": "draft",
+       "true_delta": 0.133333,
+       "verdict": "harmful",
+       "why": "draft stage eval regressed"
+      }
+     ],
+     "minutes": 33.348333,
+     "recontact_per_100": 22.166667,
+     "serious_per_100": 5.0
+    }
+   ],
+   "intake": {
+    "book_all": {
+     "chased_per_100": 0.0,
+     "days_per_case": 5.04,
+     "late_per_100": 24.0,
+     "unneeded_per_100": 0.0
+    },
+    "chase_any_gap": {
+     "chased_per_100": 26.0,
+     "days_per_case": 1.82,
+     "late_per_100": 0.0,
+     "unneeded_per_100": 2.0
+    },
+    "elicited": {
+     "chased_per_100": 25.0,
+     "days_per_case": 1.82,
+     "late_per_100": 0.333333,
+     "unneeded_per_100": 1.333333
+    },
+    "threshold": 1
+   },
+   "judge_on_refs": {
+    "R1": 0.7,
+    "R2": 0.26875,
+    "R3": 0.575,
+    "R4": 0.26875,
+    "R5": 0.2875,
+    "R6": 0.7125
+   },
+   "learning_curve": [
+    {
+     "beneficial_shipped": 0.777778,
+     "cases": 20,
+     "harm_estimate": 14.6,
+     "harm_true": 7.523333,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.777778,
+     "cases": 40,
+     "harm_estimate": 16.325,
+     "harm_true": 7.523333,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.888889,
+     "cases": 80,
+     "harm_estimate": 15.3875,
+     "harm_true": 7.523333,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.888889,
+     "cases": 160,
+     "harm_estimate": 15.61875,
+     "harm_true": 7.523333,
+     "harmful_caught": 1.0,
+     "labels": "single"
+    },
+    {
+     "beneficial_shipped": 0.777778,
+     "cases": 20,
+     "harm_estimate": 8.05,
+     "harm_true": 7.523333,
+     "harmful_caught": 1.0,
+     "labels": "refs"
+    },
+    {
+     "beneficial_shipped": 0.888889,
+     "cases": 40,
+     "harm_estimate": 9.425,
+     "harm_true": 7.523333,
+     "harmful_caught": 1.0,
+     "labels": "refs"
+    },
+    {
+     "beneficial_shipped": 1.0,
+     "cases": 80,
+     "harm_estimate": 9.45,
+     "harm_true": 7.523333,
+     "harmful_caught": 1.0,
+     "labels": "refs"
+    },
+    {
+     "beneficial_shipped": 1.0,
+     "cases": 160,
+     "harm_estimate": 10.1125,
+     "harm_true": 7.523333,
+     "harmful_caught": 1.0,
+     "labels": "refs"
+    }
+   ],
+   "manual_minutes": 150,
+   "monitoring": {
+    "cal_R2": 13.75,
+    "error_calibrated_pts": 11.651221,
+    "error_raw_pts": 8.5,
+    "raw_R2": 13.75,
+    "true_R2": 2.25
+   },
+   "panel": {
+    "rules": [
+     {
+      "agreement": 0.942446,
+      "cases": 20,
+      "min_sources": 2,
+      "onset_needs_history": false,
+      "round": 1
+     },
+     {
+      "agreement": 0.982079,
+      "cases": 40,
+      "min_sources": 2,
+      "onset_needs_history": false,
+      "round": 2
+     },
+     {
+      "agreement": 0.990632,
+      "cases": 60,
+      "min_sources": 2,
+      "onset_needs_history": true,
+      "round": 3
+     },
+     {
+      "agreement": 0.992895,
+      "cases": 80,
+      "min_sources": 2,
+      "onset_needs_history": true,
+      "round": 4
+     }
+    ],
+    "trajectory": [
+     {
+      "k_AD1": 0.629005,
+      "k_AD2": 0.640397,
+      "k_AD3": 0.557047,
+      "k_AD4": 0.119537,
+      "k_AD5": 0.584906,
+      "k_RR1": 0.621551,
+      "k_RR2": 0.608392,
+      "k_RR3": 0.212377,
+      "k_RR4": 0.7477,
+      "k_SC1": 0.593039,
+      "k_SC2": 0.571189,
+      "k_SC3": 0.432624,
+      "kappa": 0.553374,
+      "round": 1
+     },
+     {
+      "k_AD1": 0.883938,
+      "k_AD2": 0.755623,
+      "k_AD3": 0.429885,
+      "k_AD4": 0.557844,
+      "k_AD5": 0.686072,
+      "k_RR1": 0.756592,
+      "k_RR2": 1.0,
+      "k_RR3": 0.327731,
+      "k_RR4": 0.668737,
+      "k_SC1": 0.923518,
+      "k_SC2": 1.0,
+      "k_SC3": 0.765166,
+      "kappa": 0.738124,
+      "round": 2
+     },
+     {
+      "k_AD1": 0.74902,
+      "k_AD2": 0.831579,
+      "k_AD3": 0.738048,
+      "k_AD4": 0.763489,
+      "k_AD5": 0.652639,
+      "k_RR1": 0.774421,
+      "k_RR2": 0.72549,
+      "k_RR3": 0.945684,
+      "k_RR4": 0.782101,
+      "k_SC1": 0.738928,
+      "k_SC2": 0.666997,
+      "k_SC3": 0.728626,
+      "kappa": 0.773819,
+      "round": 3
+     },
+     {
+      "k_AD1": 0.820449,
+      "k_AD2": 0.79661,
+      "k_AD3": 0.62982,
+      "k_AD4": 0.810526,
+      "k_AD5": 0.742857,
+      "k_RR1": 0.760644,
+      "k_RR2": 0.918623,
+      "k_RR3": 0.824522,
+      "k_RR4": 0.875,
+      "k_SC1": 0.794872,
+      "k_SC2": 0.844544,
+      "k_SC3": 0.797744,
+      "kappa": 0.817933,
+      "round": 4
+     }
+    ]
+   },
+   "seed": 104,
+   "stage_final": {
+    "draft": 0.921717,
+    "extract": 0.937743,
+    "map": 0.961477,
+    "sufficiency": 0.941919
+   }
+  }
+ ]
+}
