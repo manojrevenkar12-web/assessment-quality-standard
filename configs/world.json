@@ -1,0 +1,99 @@
+{
+  "_comment": "The simulated service. Every number here is an assumption, not Paloma data. Criteria are simplified from the domains NICE-aligned autism and ADHD assessments look for; the phrase bank in src/aqs/world/text.py is invented.",
+  "criteria": [
+    {
+      "id": "SC1",
+      "family": "autism",
+      "name": "social-emotional reciprocity"
+    },
+    {
+      "id": "SC2",
+      "family": "autism",
+      "name": "nonverbal communication"
+    },
+    {
+      "id": "SC3",
+      "family": "autism",
+      "name": "relationships"
+    },
+    {
+      "id": "RR1",
+      "family": "autism",
+      "name": "repetitive movement or speech"
+    },
+    {
+      "id": "RR2",
+      "family": "autism",
+      "name": "insistence on sameness"
+    },
+    {
+      "id": "RR3",
+      "family": "autism",
+      "name": "intense interests"
+    },
+    {
+      "id": "RR4",
+      "family": "autism",
+      "name": "sensory differences"
+    },
+    {
+      "id": "AD1",
+      "family": "adhd",
+      "name": "inattention"
+    },
+    {
+      "id": "AD2",
+      "family": "adhd",
+      "name": "hyperactivity and impulsivity"
+    },
+    {
+      "id": "AD3",
+      "family": "adhd",
+      "name": "onset in early childhood"
+    },
+    {
+      "id": "AD4",
+      "family": "adhd",
+      "name": "present in two or more settings"
+    },
+    {
+      "id": "AD5",
+      "family": "adhd",
+      "name": "functional impairment"
+    }
+  ],
+  "case_mix": {
+    "autism": 0.45,
+    "adhd": 0.35,
+    "dual": 0.2
+  },
+  "p_condition": 0.7,
+  "p_met_if_condition": 0.82,
+  "p_met_if_not": 0.15,
+  "statements_per_criterion": {
+    "mean": 3.0,
+    "max": 5
+  },
+  "p_contradicting": 0.12,
+  "p_negated_template": 0.3,
+  "p_school_missing": 0.25,
+  "distractors_per_case": [
+    3,
+    8
+  ],
+  "source_weights": {
+    "parent_history": 0.4,
+    "school_report": 0.25,
+    "observation": 0.2,
+    "questionnaire": 0.15
+  },
+  "unseen_phrase_share": 0.3,
+  "sizes": {
+    "mapper_train_cases": 900,
+    "golden": 160,
+    "truth": 300,
+    "test": 600,
+    "review_round": 20,
+    "live": 400
+  }
+}

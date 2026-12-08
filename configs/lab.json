@@ -1,0 +1,65 @@
+{
+  "dev_seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "heldout_seeds": [
+    101,
+    102,
+    103,
+    104
+  ],
+  "workers": 2,
+  "changes_per_world": 20,
+  "bootstrap": 400,
+  "gate": {
+    "ci": 0.9,
+    "stratum_margin": 0.35,
+    "serious_margin": 0.12,
+    "stage_margin": 0.01,
+    "regression_new_failures": 1,
+    "regression_share": 0.1
+  },
+  "learning_curve_sizes": [
+    20,
+    40,
+    80,
+    160
+  ],
+  "base_pipeline": {
+    "recall": {
+      "parent_history": 0.93,
+      "school_report": 0.93,
+      "observation": 0.93,
+      "questionnaire": 0.93
+    },
+    "misattr": 0.03,
+    "mapper": {
+      "train_cases": 260,
+      "char_ngrams": false,
+      "abstain": 0.0,
+      "use_reviewed": false
+    },
+    "suff": {
+      "min_sources": 2,
+      "onset_needs_history": false
+    },
+    "draft": {
+      "p_omit": {
+        "autism": 0.04,
+        "adhd": 0.04,
+        "dual": 0.09
+      },
+      "p_hallucinate": 0.04,
+      "p_overclaim": 0.05,
+      "verbosity": 0.0
+    }
+  },
+  "verdict": {
+    "_comment": "True verdict of a change, in harm points per report: pooled, and for the worst-hit case type.",
+    "pooled": 0.1,
+    "case_type": 0.25
+  }
+}

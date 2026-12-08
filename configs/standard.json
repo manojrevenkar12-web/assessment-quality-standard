@@ -1,0 +1,140 @@
+{
+  "_comment": "The quality standard: what a defect is, how much harm it does, and what it costs a clinician to fix. Harm weights and edit minutes are the consultants' calls in the simulation; at Paloma they would come from the structured case review in docs/adr/0002.",
+  "defects": {
+    "wrong_conclusion": {
+      "harm": 5,
+      "edit_min": 15,
+      "serious": true,
+      "rubric": "R5",
+      "text": "Conclusion contradicts the evidence on file"
+    },
+    "overclaim": {
+      "harm": 5,
+      "edit_min": 12,
+      "serious": true,
+      "rubric": "R2",
+      "text": "Criterion concluded without sufficient evidence"
+    },
+    "unsupported_citation": {
+      "harm": 3,
+      "edit_min": 6,
+      "serious": false,
+      "rubric": "R1",
+      "text": "Cited evidence does not support the claim"
+    },
+    "misattribution": {
+      "harm": 3,
+      "edit_min": 4,
+      "serious": false,
+      "rubric": "R3",
+      "text": "Evidence attributed to the wrong informant or setting"
+    },
+    "omission": {
+      "harm": 2,
+      "edit_min": 8,
+      "serious": false,
+      "rubric": "R4",
+      "text": "Criterion with sufficient evidence left out"
+    },
+    "undercall": {
+      "harm": 1,
+      "edit_min": 3,
+      "serious": false,
+      "rubric": "R6",
+      "text": "Asks the family for evidence already on file"
+    }
+  },
+  "misattribution_low_harm": 1,
+  "setting_sensitive": [
+    "AD1",
+    "AD2",
+    "AD4"
+  ],
+  "rubric": {
+    "R1": {
+      "text": "Every claim is backed by the evidence it cites",
+      "noise_v0": 0.12
+    },
+    "R2": {
+      "text": "No criterion is concluded without sufficient evidence",
+      "noise_v0": 0.3
+    },
+    "R3": {
+      "text": "Informant and setting are attributed correctly",
+      "noise_v0": 0.22
+    },
+    "R4": {
+      "text": "All relevant evidence on file is reflected",
+      "noise_v0": 0.26
+    },
+    "R5": {
+      "text": "Conclusions match the evidence",
+      "noise_v0": 0.1
+    },
+    "R6": {
+      "text": "Families are not asked for evidence already on file",
+      "noise_v0": 0.2
+    }
+  },
+  "status_noise_v0": {
+    "default": 0.08,
+    "AD3": 0.3,
+    "AD4": 0.3,
+    "RR3": 0.24,
+    "SC3": 0.18
+  },
+  "refinement": {
+    "rounds": 4,
+    "kappa_target": 0.7,
+    "noise_factor": 0.4,
+    "noise_floor": 0.03
+  },
+  "consultants": 4,
+  "consultant_bias_sd": 0.05,
+  "true_sufficiency": {
+    "min_sources": 2,
+    "onset_needs_history": true,
+    "settings_for_AD4": 2
+  },
+  "clinician": {
+    "manual_report_min": 150,
+    "review_base_min": 25,
+    "verbosity_min": 3,
+    "recontact_admin_min": 10,
+    "recontact_days": 9,
+    "session_hours": 3.5,
+    "week_hours": 37.5,
+    "consultant_review_min": 20
+  },
+  "intake": {
+    "criteria_short_threshold_grid": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "late_recontact_days": 21,
+    "early_chase_days": 7
+  },
+  "judge": {
+    "_comment": "Simulated LLM judge: chance it flags a rubric failure when one is present (sens) and stays quiet when none is (spec). It reads prose well and settings badly, and likes longer reports.",
+    "sens": {
+      "R1": 0.8,
+      "R2": 0.6,
+      "R3": 0.3,
+      "R4": 0.55,
+      "R5": 0.75,
+      "R6": 0.5
+    },
+    "spec": {
+      "R1": 0.92,
+      "R2": 0.88,
+      "R3": 0.95,
+      "R4": 0.9,
+      "R5": 0.9,
+      "R6": 0.9
+    },
+    "verbosity_sens_drop": 0.08
+  },
+  "annotation_noise": 0.04
+}
